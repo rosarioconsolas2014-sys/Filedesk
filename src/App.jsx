@@ -295,8 +295,11 @@ export default function App() {
     };
 
     const onConnectionIncoming = (payload) => {
-      const { from, requestId, isTrusted } = payload;
-      if (settingsRef.current.autoAcceptTrusted && isTrusted) {
+      const { from, requestId } = payload;
+      const isBlocked = blockedRef.current.some((b) => b.deviceId === from.deviceId);
+      const isAuthorized =
+        !isBlocked && trustedRef.current.some((d) => d.deviceId === from.deviceId);
+      if (settingsRef.current.autoAcceptTrusted && isAuthorized) {
         socket.emit('connection:response', {
           requestId,
           targetDeviceId: from.deviceId,
@@ -528,7 +531,7 @@ export default function App() {
     setSelectedTargetId(req.from.deviceId);
     setIncomingConnections((prev) => prev.filter((c) => c.requestId !== req.requestId));
 
-    if (alsoTrust) {
+    if (alsoTrust || settingsRef.current.autoAcceptTrusted) {
       handleToggleTrusted(req.from, true);
     }
   };

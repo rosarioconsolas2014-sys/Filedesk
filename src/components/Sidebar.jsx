@@ -61,12 +61,17 @@ export default function Sidebar({
         {/* Brand Header */}
         <div className="flex h-16 items-center justify-between border-b border-slate-200/80 px-5 dark:border-slate-800/80">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#D92B3A] text-white shadow-sm">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#D92B3A] text-white shadow-sm">
               <FolderSync className="h-5 w-5" />
             </div>
-            <span className="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-slate-50 whitespace-nowrap">
-              FileDesk
-            </span>
+            <div className="flex flex-col items-center text-center leading-none">
+              <span className="font-display text-lg font-bold leading-tight tracking-tight text-slate-900 dark:text-slate-50 whitespace-nowrap">
+                FileDesk
+              </span>
+              <span className="mt-0.5 font-display text-[9px] font-semibold tracking-[0.16em] text-slate-500 dark:text-slate-400 whitespace-nowrap">
+                CENTRAL OPERATIVA
+              </span>
+            </div>
           </div>
           <button
             type="button"
